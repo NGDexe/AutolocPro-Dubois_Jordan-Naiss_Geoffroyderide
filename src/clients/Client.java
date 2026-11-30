@@ -134,4 +134,8 @@ public class Client {
     public int hashCode() {
         return numeroPermis.hashCode();
     }
+
+    public double calculerRemise() {
+        return 0.0;
+    }
 }
