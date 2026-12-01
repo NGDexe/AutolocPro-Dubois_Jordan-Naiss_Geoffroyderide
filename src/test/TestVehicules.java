@@ -1,6 +1,7 @@
 package test;
 
 import java.util.Scanner;
+import interfaces.Maintenable;
 import vehicules.Vehicule;
 import vehicules.Voiture;
 import vehicules.Moto;
@@ -11,9 +12,8 @@ public class TestVehicules {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // Les trois constructeurs de Vehicule
-        Vehicule v1 = new Vehicule();
-        System.out.println(v1);
+        Voiture v1 = new Voiture();
+        v1.afficherInfos();
 
         System.out.print("Marque : ");
         String marque = scanner.nextLine();
@@ -21,13 +21,16 @@ public class TestVehicules {
         System.out.print("Modèle : ");
         String modele = scanner.nextLine();
 
-        Vehicule v2 = new Vehicule("AB-123-CD", marque, modele, 35.0);
-        System.out.println("Avant trajet : " + v2);
+        Voiture v2 = new Voiture("AB-123-CD", marque, modele, 35.0,
+                5, "Essence", false);
+        System.out.print("Avant trajet : ");
+        v2.afficherInfos();
 
         v2.rouler(250);
-        System.out.println("Après 250 km : " + v2);
+        System.out.print("Après 250 km : ");
+        v2.afficherInfos();
 
-        Vehicule v3 = new Vehicule(v2);
+        Voiture v3 = new Voiture(v2);
         System.out.println("Copie : " + v3);
 
         // Égalité
@@ -114,6 +117,42 @@ public class TestVehicules {
                 VehiculeLuxe l = (VehiculeLuxe) v;
                 System.out.println("Chauffeur inclus : "
                         + l.isChauffeurInclus());
+            }
+        }
+
+        System.out.println("\n--- Tarifs de location (3 jours / 7 jours) ---");
+        for (Vehicule v : flotte) {
+            System.out.printf("%s %s : %.2f %s / %.2f %s%n",
+                    v.getCategorie(), v.getImmatriculation(),
+                    v.calculerTarifLocation(3), Vehicule.DEVISE,
+                    v.calculerTarifLocation(7), Vehicule.DEVISE);
+        }
+
+        System.out.println("\n--- Assurance ---");
+        System.out.println("Assurée avant : " + voiture.estAssure());
+        voiture.souscrireAssurance(500.0);
+        System.out.println("Assurée après : " + voiture.estAssure()
+                + " - franchise : " + voiture.getFranchise()
+                + " - prime/jour : " + voiture.calculerPrimeAssurance());
+
+        System.out.println("\n--- Réservation ---");
+        moto.reserver(null, 3);
+        System.out.println("État après réservation : " + moto.getEtat());
+        moto.reserver(null, 2);
+        moto.libererReservation();
+        System.out.println("État après libération : " + moto.getEtat());
+
+        System.out.println("\n--- Maintenance ---");
+        utilitaire.rouler(12000);
+        for (Vehicule v : flotte) {
+            if (v instanceof Maintenable) {
+                Maintenable m = (Maintenable) v;
+                if (m.necessiteEntretien()) {
+                    System.out.println("À entretenir : " + v);
+                    m.effectuerEntretien();
+                    System.out.println("Encore à entretenir : "
+                            + m.necessiteEntretien());
+                }
             }
         }
 

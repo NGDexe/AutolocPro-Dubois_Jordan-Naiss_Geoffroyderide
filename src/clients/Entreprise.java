@@ -8,6 +8,7 @@ public class Entreprise extends Client {
         super();
         this.raisonSociale = "N/A";
         this.siret = "N/A";
+        System.out.println("Constructeur par défaut de Entreprise appelé");
     }
 
     public Entreprise(String nom, String prenom, String numeroPermis,
@@ -16,12 +17,14 @@ public class Entreprise extends Client {
         super(nom, prenom, numeroPermis, telephone, anneeNaissance);
         this.raisonSociale = raisonSociale;
         this.siret = siret;
+        System.out.println("Constructeur d'initialisation de Entreprise appelé");
     }
 
     public Entreprise(Entreprise e) {
         super(e);
         this.raisonSociale = e.raisonSociale;
         this.siret = e.siret;
+        System.out.println("Constructeur de copie de Entreprise appelé");
     }
 
     public String getRaisonSociale() {

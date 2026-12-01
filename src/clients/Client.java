@@ -1,11 +1,11 @@
 package clients;
 
 public class Client {
-    String nom;
-    String prenom;
-    String numeroPermis;
-    String telephone;
-    int anneeNaissance;
+    private String nom;
+    private String prenom;
+    private String numeroPermis;
+    private String telephone;
+    private int anneeNaissance;
 
     private static int compteurClients = 0;
 

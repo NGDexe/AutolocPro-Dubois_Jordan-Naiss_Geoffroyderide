@@ -6,6 +6,7 @@ public class Particulier extends Client {
     public Particulier() {
         super();
         this.estAssurePlusUnAn = false;
+        System.out.println("Constructeur par défaut de Particulier appelé");
     }
 
     public Particulier(String nom, String prenom, String numeroPermis,
@@ -13,11 +14,13 @@ public class Particulier extends Client {
                        boolean estAssurePlusUnAn) {
         super(nom, prenom, numeroPermis, telephone, anneeNaissance);
         this.estAssurePlusUnAn = estAssurePlusUnAn;
+        System.out.println("Constructeur d'initialisation de Particulier appelé");
     }
 
     public Particulier(Particulier p) {
         super(p);
         this.estAssurePlusUnAn = p.estAssurePlusUnAn;
+        System.out.println("Constructeur de copie de Particulier appelé");
     }
 
     public boolean isEstAssurePlusUnAn() {
