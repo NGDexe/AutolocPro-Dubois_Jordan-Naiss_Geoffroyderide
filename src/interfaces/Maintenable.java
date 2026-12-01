@@ -1,4 +1,4 @@
-﻿package interfaces;
+package interfaces;
 
 public interface Maintenable {
     int KM_ENTRE_ENTRETIENS = 10000;
