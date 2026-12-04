@@ -2,6 +2,7 @@ package location;
 
 import clients.Client;
 import vehicules.Vehicule;
+import vehicules.Voiture;
 
 /** Contrat de location reliant un client, un véhicule et une période. */
 public class ContratLocation {
@@ -11,6 +12,11 @@ public class ContratLocation {
     private int dateDebut;
     private int dureeJours;
     private boolean cloture;
+
+    /** Constructeur par défaut : contrat d'un jour avec un client et une voiture par défaut. */
+    public ContratLocation() {
+        this(new Client(), new Voiture(), 1, 1);
+    }
 
     /** Crée le contrat et réserve le véhicule. La disponibilité du véhicule est vérifiée au préalable par l'agence. */
     public ContratLocation(Client c, Vehicule v, int dateDebut, int dureeJours) {

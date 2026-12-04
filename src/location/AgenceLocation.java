@@ -19,6 +19,11 @@ public class AgenceLocation {
     private int nbClients;
     private int nbContrats;
 
+    /** Constructeur par défaut : 50 véhicules, 50 clients et 100 contrats au maximum. */
+    public AgenceLocation() {
+        this(50, 50, 100);
+    }
+
     /** Crée une agence avec des tableaux de capacité fixe. */
     public AgenceLocation(int capV, int capC, int capCo) {
         this.flotte = new Vehicule[capV];
@@ -254,5 +259,13 @@ public class AgenceLocation {
                 System.out.println(contrats[i]);
             }
         }
+    }
+
+    /** Décrit l'agence par son nombre de véhicules, de clients et de contrats. */
+    @Override
+    public String toString() {
+        return "Agence - Véhicules : " + nbVehicules
+                + " - Clients : " + nbClients
+                + " - Contrats : " + nbContrats;
     }
 }
