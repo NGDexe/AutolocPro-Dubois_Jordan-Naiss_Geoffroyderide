@@ -8,7 +8,9 @@ import vehicules.Moto;
 import vehicules.Utilitaire;
 import vehicules.VehiculeLuxe;
 
+/** Tests des véhicules. */
 public class TestVehicules {
+    /** Point d'entrée du programme. */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 

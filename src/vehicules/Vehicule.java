@@ -4,9 +4,7 @@ import clients.Client;
 import interfaces.Assurable;
 import interfaces.Reservable;
 
-/**
- * Classe abstraite représentant un véhicule de l'agence.
- */
+/** Classe abstraite représentant un véhicule de l'agence. */
 public abstract class Vehicule implements Assurable, Reservable {
 
     protected String immatriculation;
@@ -21,11 +19,10 @@ public abstract class Vehicule implements Assurable, Reservable {
 
     private static int compteurVehicules = 0;
 
-    /**
-     * Devise utilisée pour tous les montants.
-     */
+    /** Devise utilisée pour tous les montants. */
     public static final String DEVISE = "EUR";
 
+    /** Constructeur par défaut. */
     public Vehicule() {
         this.immatriculation = "N/A";
         this.marque = "N/A";
@@ -40,6 +37,7 @@ public abstract class Vehicule implements Assurable, Reservable {
         compteurVehicules++;
     }
 
+    /** Constructeur d'initialisation. */
     public Vehicule(String immat, String marque, String modele, double tarif) {
         this.immatriculation = immat;
         this.marque = marque;
@@ -54,6 +52,7 @@ public abstract class Vehicule implements Assurable, Reservable {
         compteurVehicules++;
     }
 
+    /** Constructeur de copie. */
     protected Vehicule(Vehicule v) {
         if (v == null) {
             throw new IllegalArgumentException("Le véhicule à copier ne peut pas être null");
@@ -74,37 +73,27 @@ public abstract class Vehicule implements Assurable, Reservable {
 
     // ---------- Méthodes abstraites ----------
 
-    /**
-     * Calcule le tarif de location selon la catégorie du véhicule.
-     */
+    /** Calcule le tarif de location selon la catégorie du véhicule. */
     public abstract double calculerTarifLocation(int nbJours);
 
-    /**
-     * Retourne le nom de la catégorie du véhicule.
-     */
+    /** Retourne le nom de la catégorie du véhicule. */
     public abstract String getCategorie();
 
     // ---------- Méthode concrète protégée ----------
 
-    /**
-     * Affiche un message de log uniforme sur la console.
-     */
+    /** Affiche un message de log uniforme sur la console. */
     protected void journaliser(String action) {
         System.out.println("[LOG] " + getCategorie() + " " + immatriculation + " : " + action);
     }
 
     // ---------- Méthodes d'instance ----------
 
-    /**
-     * Ajoute des kilomètres au compteur.
-     */
+    /** Ajoute des kilomètres au compteur. */
     public void rouler(int km) {
         this.kilometrage += km;
     }
 
-    /**
-     * Affiche l'état complet du véhicule.
-     */
+    /** Affiche l'état complet du véhicule. */
     public void afficherInfos() {
         System.out.println(
                 "Vehicule{immatriculation='" + this.immatriculation
@@ -119,16 +108,19 @@ public abstract class Vehicule implements Assurable, Reservable {
 
     // ---------- Assurable ----------
 
+    /** Calcule la prime d'assurance journalière. */
     @Override
     public double calculerPrimeAssurance() {
         return TAUX_BASE_ASSURANCE * tarifJournalier;
     }
 
+    /** Indique si une assurance a été souscrite. */
     @Override
     public boolean estAssure() {
         return assure;
     }
 
+    /** Souscrit une assurance et enregistre la franchise. */
     @Override
     public void souscrireAssurance(double montantFranchise) {
         this.franchise = montantFranchise;
@@ -137,17 +129,13 @@ public abstract class Vehicule implements Assurable, Reservable {
 
     // ---------- Reservable ----------
 
+    /** Indique si le véhicule peut être réservé. */
     @Override
     public boolean estDisponiblePourReservation() {
         return etat == EtatVehicule.DISPONIBLE;
     }
 
-    /**
-     * Réserve le véhicule. Refusé si le véhicule est LOUE ou EN_MAINTENANCE.
-     *
-     * @param client     client qui réserve
-     * @param dureeJours durée de la réservation en jours
-     */
+    /** Réserve le véhicule. Refusé si le véhicule est LOUE ou EN_MAINTENANCE. */
     @Override
     public void reserver(Client client, int dureeJours) {
         if (!estDisponiblePourReservation()) {
@@ -157,6 +145,7 @@ public abstract class Vehicule implements Assurable, Reservable {
         this.etat = EtatVehicule.LOUE;
     }
 
+    /** Libère le véhicule, qui redevient DISPONIBLE. */
     @Override
     public void libererReservation() {
         this.etat = EtatVehicule.DISPONIBLE;
@@ -164,30 +153,37 @@ public abstract class Vehicule implements Assurable, Reservable {
 
     // ---------- Getters / Setters ----------
 
+    /** Accesseur de immatriculation. */
     public String getImmatriculation() {
         return immatriculation;
     }
 
+    /** Accesseur de marque. */
     public String getMarque() {
         return marque;
     }
 
+    /** Mutateur de marque. */
     public void setMarque(String marque) {
         this.marque = marque;
     }
 
+    /** Accesseur de modele. */
     public String getModele() {
         return modele;
     }
 
+    /** Mutateur de modele. */
     public void setModele(String modele) {
         this.modele = modele;
     }
 
+    /** Accesseur de kilometrage. */
     public int getKilometrage() {
         return kilometrage;
     }
 
+    /** Mutateur de kilometrage. */
     public void setKilometrage(int kilometrage) {
         if (kilometrage < 0) {
             System.out.println("Erreur : le kilométrage ne peut pas être négatif.");
@@ -196,10 +192,12 @@ public abstract class Vehicule implements Assurable, Reservable {
         this.kilometrage = kilometrage;
     }
 
+    /** Accesseur de tarifJournalier. */
     public double getTarifJournalier() {
         return tarifJournalier;
     }
 
+    /** Mutateur de tarifJournalier. */
     public void setTarifJournalier(double tarifJournalier) {
         if (tarifJournalier < 0) {
             System.out.println("Erreur : le tarif ne peut pas être négatif.");
@@ -208,31 +206,34 @@ public abstract class Vehicule implements Assurable, Reservable {
         this.tarifJournalier = tarifJournalier;
     }
 
+    /** Accesseur de etat. */
     public EtatVehicule getEtat() {
         return etat;
     }
 
+    /** Mutateur de etat. */
     public void setEtat(EtatVehicule etat) {
         this.etat = etat;
     }
 
-    /**
-     * @return true si l'état est DISPONIBLE
-     */
+    /** Indique si le véhicule est disponible. */
     public boolean isDisponible() {
         return etat == EtatVehicule.DISPONIBLE;
     }
 
+    /** Accesseur de franchise. */
     public double getFranchise() {
         return franchise;
     }
 
+    /** Accesseur de compteurVehicules. */
     public static int getCompteurVehicules() {
         return compteurVehicules;
     }
 
     // ---------- Redéfinitions ----------
 
+    /** Décrit l'objet sous forme de texte. */
     @Override
     public String toString() {
         return String.format(
@@ -242,6 +243,7 @@ public abstract class Vehicule implements Assurable, Reservable {
         );
     }
 
+    /** Compare cet objet à un autre. */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -251,6 +253,7 @@ public abstract class Vehicule implements Assurable, Reservable {
         return this.immatriculation.equals(autre.immatriculation);
     }
 
+    /** Calcule un code de hachage cohérent avec equals. */
     @Override
     public int hashCode() {
         return immatriculation.hashCode();

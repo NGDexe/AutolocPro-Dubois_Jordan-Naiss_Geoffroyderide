@@ -2,9 +2,7 @@ package vehicules;
 
 import interfaces.Maintenable;
 
-/**
- * Voiture de tourisme : tarif dégressif de 10 % à partir de 7 jours.
- */
+/** Voiture de tourisme : tarif dégressif de 10 % à partir de 7 jours. */
 public class Voiture extends Vehicule implements Maintenable {
     private int nombrePlaces;
     private String typeCarburant;
@@ -15,6 +13,7 @@ public class Voiture extends Vehicule implements Maintenable {
 
 
 
+    /** Constructeur par défaut. */
     public Voiture() {
         super();
 
@@ -28,6 +27,7 @@ public class Voiture extends Vehicule implements Maintenable {
 
 
 
+    /** Constructeur de copie. */
     public Voiture(Voiture v) {
         super(v);
 
@@ -41,6 +41,7 @@ public class Voiture extends Vehicule implements Maintenable {
 
 
 
+    /** Constructeur d'initialisation. */
     public Voiture(String immat, String marque, String modele,
                    double tarif, int places, String carburant,
                    boolean auto) {
@@ -59,12 +60,7 @@ public class Voiture extends Vehicule implements Maintenable {
 
 
 
-    /**
-     * Tarif x nbJours, avec 10 % de remise si la location dure 7 jours ou plus.
-     *
-     * @param nbJours nombre de jours de location
-     * @return le tarif de la location en euros
-     */
+    /** Tarif x nbJours, avec 10 % de remise si la location dure 7 jours ou plus. */
     @Override
     public double calculerTarifLocation(int nbJours) {
         double montant = tarifJournalier * nbJours;
@@ -74,21 +70,25 @@ public class Voiture extends Vehicule implements Maintenable {
         return montant;
     }
 
+    /** Donne la catégorie du véhicule. */
     @Override
     public String getCategorie() {
         return "Voiture";
     }
 
+    /** Fixe le kilométrage du prochain entretien. */
     @Override
     public void planifierEntretien(int kmProchainEntretien) {
         this.kmProchainEntretien = kmProchainEntretien;
     }
 
+    /** Indique si le seuil d'entretien est atteint. */
     @Override
     public boolean necessiteEntretien() {
         return kilometrage >= kmProchainEntretien;
     }
 
+    /** Effectue l'entretien et fixe le prochain seuil. */
     @Override
     public void effectuerEntretien() {
         etat = EtatVehicule.EN_MAINTENANCE;
@@ -97,10 +97,12 @@ public class Voiture extends Vehicule implements Maintenable {
         etat = EtatVehicule.DISPONIBLE;
     }
 
+    /** Accesseur de kmProchainEntretien. */
     public int getKmProchainEntretien() {
         return kmProchainEntretien;
     }
 
+    /** Décrit l'objet sous forme de texte. */
     @Override
     public String toString() {
         return super.toString()
@@ -110,26 +112,32 @@ public class Voiture extends Vehicule implements Maintenable {
     }
 
 
+    /** Accesseur de nombrePlaces. */
     public int getNombrePlaces() {
         return nombrePlaces;
     }
 
+    /** Mutateur de nombrePlaces. */
     public void setNombrePlaces(int nombrePlaces) {
         this.nombrePlaces = nombrePlaces;
     }
 
+    /** Indique si la boîte est automatique. */
     public boolean isBoiteAutomatique() {
         return boiteAutomatique;
     }
 
+    /** Mutateur de boiteAutomatique. */
     public void setBoiteAutomatique(boolean boiteAutomatique) {
         this.boiteAutomatique = boiteAutomatique;
     }
 
+    /** Accesseur de typeCarburant. */
     public String getTypeCarburant() {
         return typeCarburant;
     }
 
+    /** Mutateur de typeCarburant. */
     public void setTypeCarburant(String typeCarburant) {
         this.typeCarburant = typeCarburant;
     }

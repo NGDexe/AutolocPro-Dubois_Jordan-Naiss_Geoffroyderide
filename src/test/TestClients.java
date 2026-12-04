@@ -4,7 +4,9 @@ import clients.Client;
 import clients.Particulier;
 import clients.Entreprise;
 
+/** Tests des clients. */
 public class TestClients {
+    /** Point d'entrée du programme. */
     public static void main(String[] args) {
         // Constructeur par défaut
         Client c1 = new Client();

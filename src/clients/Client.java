@@ -1,5 +1,6 @@
 package clients;
 
+/** Client de l'agence, identifié par son numéro de permis. */
 public class Client {
     private String nom;
     private String prenom;
@@ -10,6 +11,7 @@ public class Client {
     private static int compteurClients = 0;
 
 
+    /** Constructeur par défaut. */
     public Client() {
         this.nom = "N/A";
         this.prenom = "N/A";
@@ -21,6 +23,7 @@ public class Client {
         compteurClients++;
     }
 
+    /** Constructeur d'initialisation. */
     public Client(String nom, String prenom, String numeroPermis,
                   String telephone, int anneeNaissance) {
         this.nom = nom;
@@ -33,6 +36,7 @@ public class Client {
         compteurClients++;
     }
 
+    /** Constructeur de copie. */
     public Client(Client c) {
         if (c == null) {
             throw new IllegalArgumentException("Le client à copier ne peut pas être null");
@@ -49,12 +53,14 @@ public class Client {
     }
 
 
+    /** Calcule l'âge du client. */
     public int calculerAge(int anneeCourante) {
         return anneeCourante - this.anneeNaissance;
     }
 
 
 
+    /** Affiche les informations sur la console. */
     public void afficherInfos() {
         System.out.println(
                 "Client{nom='" + this.nom
@@ -66,44 +72,54 @@ public class Client {
         );
     }
 
+    /** Accesseur de nom. */
     public String getNom() {
         return nom;
     }
 
+    /** Accesseur de anneeNaissance. */
     public int getAnneeNaissance() {
         return anneeNaissance;
     }
 
+    /** Accesseur de telephone. */
     public String getTelephone() {
         return telephone;
     }
 
+    /** Accesseur de numeroPermis. */
     public String getNumeroPermis() {
         return numeroPermis;
     }
 
+    /** Accesseur de prenom. */
     public String getPrenom() {
         return prenom;
     }
 
 
+    /** Mutateur de nom. */
     public void setNom(String nom) {
         this.nom = nom;
     }
 
+    /** Mutateur de anneeNaissance. */
     public void setAnneeNaissance(int anneeNaissance) {
         this.anneeNaissance = anneeNaissance;
     }
 
+    /** Mutateur de telephone. */
     public void setTelephone(String telephone) {
         this.telephone = telephone;
     }
 
+    /** Mutateur de prenom. */
     public void setPrenom(String prenom) {
         this.prenom = prenom;
     }
 
 
+    /** Accesseur de compteurClients. */
     public static int getCompteurClients() {
         return compteurClients;
     }
@@ -111,6 +127,7 @@ public class Client {
 
 
 
+    /** Décrit l'objet sous forme de texte. */
     @Override
     public String toString() {
         return String.format(
@@ -121,6 +138,7 @@ public class Client {
 
 
 
+    /** Compare cet objet à un autre. */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -130,11 +148,13 @@ public class Client {
         return this.numeroPermis.equals(autre.numeroPermis);
     }
 
+    /** Calcule un code de hachage cohérent avec equals. */
     @Override
     public int hashCode() {
         return numeroPermis.hashCode();
     }
 
+    /** Donne le taux de remise du client. */
     public double calculerRemise() {
         return 0.0;
     }

@@ -9,7 +9,9 @@ import vehicules.Utilitaire;
 import vehicules.VehiculeLuxe;
 import vehicules.Voiture;
 
+/** Scénario de test de l'agence. */
 public class TestAgence {
+    /** Point d'entrée du programme. */
     public static void main(String[] args) {
         AgenceLocation agence = new AgenceLocation(10, 10, 10);
 
